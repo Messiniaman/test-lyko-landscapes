@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lyko Landscapes — page-by-page preview</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  body {
+    margin: 0;
+    background: #14120F;
+    color: #EDEAE3;
+    font-family: var(--font-sans);
+    padding: 56px 32px 96px;
+  }
+  header {
+    max-width: 1320px; margin: 0 auto 56px;
+  }
+  header .num { font-family: var(--font-mono); font-size: 11px; color: rgba(237,234,227,0.5); letter-spacing: 0; }
+  header h1 {
+    font-family: var(--font-display); font-weight: 300;
+    font-size: clamp(40px, 5vw, 64px); line-height: 1.04; letter-spacing: -0.012em;
+    margin: 12px 0 14px;
+  }
+  header p { color: rgba(237,234,227,0.65); font-size: 14px; line-height: 1.6; max-width: 60ch; margin: 0; }
+
+  .grid {
+    max-width: 1320px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr; gap: 64px;
+  }
+  @media (min-width: 1100px) {
+    .grid { grid-template-columns: 1fr 1fr; gap: 48px 32px; }
+  }
+
+  .card { display: flex; flex-direction: column; gap: 16px; }
+  .card header {
+    margin: 0; display: flex; align-items: baseline; gap: 14px; padding-bottom: 12px;
+    border-bottom: 1px solid rgba(237,234,227,0.14);
+  }
+  .card .num {
+    font-family: var(--font-mono); font-size: 11px;
+    color: rgba(237,234,227,0.5); width: 24px; flex-shrink: 0;
+  }
+  .card h2 {
+    font-family: var(--font-display); font-weight: 400; font-size: 22px;
+    letter-spacing: -0.005em; margin: 0;
+    color: #EDEAE3;
+  }
+  .card .route {
+    font-family: var(--font-mono); font-size: 11px;
+    color: rgba(237,234,227,0.4); letter-spacing: 0;
+    margin-left: auto;
+  }
+  .card .desc {
+    font-family: var(--font-sans); font-size: 13px;
+    color: rgba(237,234,227,0.6); line-height: 1.55;
+    margin: 0;
+  }
+
+  .frame {
+    position: relative; width: 100%;
+    aspect-ratio: 16 / 10;
+    background: #0E0E0C;
+    border: 1px solid rgba(237,234,227,0.10);
+    overflow: hidden;
+  }
+  .frame iframe {
+    /* Render the embedded site at 1280px logical width, then scale to fit */
+    position: absolute; top: 0; left: 0;
+    width: 1280px; height: 800px;
+    transform-origin: top left;
+    border: 0;
+  }
+
+  .open-link {
+    font-family: var(--font-sans); font-size: 11px; font-weight: 500;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgba(237,234,227,0.6); text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    align-self: flex-start;
+  }
+  .open-link:hover { color: #EDEAE3; }
+  .open-link span { font-size: 12px; }
+
+  footer { max-width: 1320px; margin: 64px auto 0; color: rgba(237,234,227,0.45); font-size: 12px; }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="num">UI KIT · WEBSITE</span>
+  <h1>Lyko Landscapes — page&#8209;by&#8209;page.</h1>
+  <p>Every route in the photography-site UI kit, in order. Each frame below is a live render of the site at 1280&thinsp;×&thinsp;800 logical pixels, scaled to fit. Click any frame title to open it full-size in a new tab; click inside a frame to interact (navigation, lightbox, theme toggle).</p>
+</header>
+
+<div class="grid" id="grid"></div>
+
+<footer>Lyko Landscapes Design System · 2026.</footer>
+
+<script>
+  const PAGES = [
+    { n: "01", title: "Home", route: "home",
+      desc: "Full-bleed 4-image hero carousel (auto-advance + manual dots), selected works, projects strip, prints CTA. Chrome floats over the hero image with a top scrim." },
+    { n: "02", title: "Galleries — index", route: "galleries",
+      desc: "Two ledgers: Colour and Black & White. Cover photo, blurb, photograph count." },
+    { n: "03", title: "Gallery — Colour", route: "gallery/colour",
+      desc: "Masonry grid of photographs from the colour ledger. Click any photo to open the lightbox; arrow keys move through the set." },
+    { n: "04", title: "Gallery — Black &amp; White", route: "gallery/bw",
+      desc: "The B&W ledger — the work that survived the conversion. Same masonry + lightbox affordance." },
+    { n: "05", title: "Journal and Projects", route: "journal",
+      desc: "Editorial entries above; ongoing series below. Each project is a constraint held to for as long as it remains interesting." },
+    { n: "06", title: "Prints", route: "prints",
+      desc: "Selection of work available as editioned prints. Hahnemühle Photo Rag 308gsm, signed and numbered verso. No prices on the page — interested parties contact by email." },
+    { n: "07", title: "About and Contact", route: "about",
+      desc: "First-person singular bio, portrait, equipment, exhibitions, press. Contact section at the bottom with email, studio note, representation, Instagram, and a hairline form." },
+  ];
+
+  function fitFrames() {
+    document.querySelectorAll(".frame").forEach(f => {
+      const w = f.clientWidth;
+      const scale = w / 1280;
+      const ifr = f.querySelector("iframe");
+      ifr.style.transform = `scale(${scale})`;
+      f.style.height = (800 * scale) + "px";
+    });
+  }
+
+  const grid = document.getElementById("grid");
+  PAGES.forEach(p => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <header>
+        <span class="num">${p.n}</span>
+        <h2>${p.title}</h2>
+        <span class="route">#${p.route}</span>
+      </header>
+      <p class="desc">${p.desc}</p>
+      <div class="frame">
+        <iframe src="../ui_kits/website/index.html#${p.route}" loading="lazy" title="${p.title}"></iframe>
+      </div>
+      <a class="open-link" href="../ui_kits/website/index.html#${p.route}" target="_blank">Open full-size <span>↗</span></a>
+    `;
+    grid.appendChild(card);
+  });
+
+  window.addEventListener("load", fitFrames);
+  window.addEventListener("resize", fitFrames);
+  // Re-fit a couple times after iframes load
+  setTimeout(fitFrames, 300);
+  setTimeout(fitFrames, 1200);
+</script>
+
+</body>
+</html>

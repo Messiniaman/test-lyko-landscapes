@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Radii, borders, shadow</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  body { margin: 0; padding: 28px 32px; background: var(--paper); color: var(--fg-1); display: flex; gap: 32px; align-items: flex-start; }
+  .col { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+  .label { font-family: var(--font-sans); font-size: 10px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-3); }
+  .box { width: 110px; height: 60px; background: #EFECE5; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--fg-2); }
+  .pill { width: 130px; height: 36px; background: #0E0E0C; color: #F6F4EF; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-family: var(--font-sans); font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; }
+  .hair { width: 110px; border-top: 1px solid rgba(14,14,12,0.12); height: 24px; }
+  .hair-s { width: 110px; border-top: 1px solid rgba(14,14,12,0.24); height: 24px; }
+  .halo { width: 44px; height: 44px; background: #0E0E0C; color: #F6F4EF; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 24px rgba(0,0,0,0.40); font-family: var(--font-sans); }
+</style>
+</head>
+<body>
+  <div class="col">
+    <span class="label">Radius 0 · default</span>
+    <div class="box">0px</div>
+    <div class="box" style="border-radius:2px">2px · fields</div>
+    <span class="label" style="margin-top:6px">Pill · prints CTA only</span>
+    <div class="pill">View prints</div>
+  </div>
+  <div class="col">
+    <span class="label">Hairlines</span>
+    <div class="hair"></div>
+    <span class="label">Strong</span>
+    <div class="hair-s"></div>
+  </div>
+  <div class="col">
+    <span class="label">Shadow halo · only one</span>
+    <div class="halo">×</div>
+    <span class="label" style="font-family:'JetBrains Mono',monospace; text-transform:none; letter-spacing:0; color:var(--fg-3); font-size:10px">0 2px 24px rgba(0,0,0,.40)</span>
+  </div>
+</body>
+</html>

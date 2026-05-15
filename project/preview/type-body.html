@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Type — Body &amp; UI</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  body { margin: 0; padding: 24px 32px; background: var(--paper); color: var(--fg-1); }
+  .row { display: grid; grid-template-columns: 130px 1fr; gap: 18px 24px; align-items: baseline; }
+  .label { font-family: var(--font-sans); font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-3); }
+  .sample { font-family: var(--font-sans); }
+  .h3   { font-size: 18px; font-weight: 500; }
+  .body { font-size: 16px; font-weight: 400; line-height: 1.55; max-width: 52ch; }
+  .small{ font-size: 14px; color: var(--fg-2); }
+  .cap  { font-size: 13px; color: var(--fg-2); }
+  .meta { font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-2); }
+</style>
+</head>
+<body>
+  <div class="row">
+    <span class="label">H3 · 500</span><span class="sample h3">Selected works, 2022–2024.</span>
+    <span class="label">Body · 400</span><span class="sample body">Made on foot, mostly before light. The cities are the same six I keep returning to.</span>
+    <span class="label">Body S · 400</span><span class="sample small">Archival pigment print on Hahnemühle Photo Rag 308gsm.</span>
+    <span class="label">Caption</span><span class="sample cap">Holborn, southbound platform. 11:47pm, last Tuesday of October.</span>
+    <span class="label">Meta · uppercase</span><span class="sample meta">Galleries · Journal · Prints · About</span>
+  </div>
+</body>
+</html>

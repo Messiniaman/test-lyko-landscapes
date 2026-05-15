@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Brand — Monogram</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  body { margin: 0; padding: 28px 32px; background: var(--paper); color: var(--fg-1); display: flex; gap: 36px; align-items: center; }
+  .tile { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .tile span { font-family: var(--font-sans); font-size: 10px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-3); }
+  .mono { font-family: var(--font-display); font-weight: 300; line-height: 1; }
+  .lg { background: #0E0E0C; color: #F6F4EF; width: 120px; height: 120px; display: flex; align-items: center; justify-content: center; }
+  .lg .mono { font-size: 72px; letter-spacing: -0.04em; }
+  .md { background: var(--paper); color: var(--fg-1); width: 96px; height: 96px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line-strong); }
+  .md .mono { font-size: 54px; letter-spacing: -0.04em; }
+  .sm { width: 32px; height: 32px; background: #0E0E0C; color: #F6F4EF; display: flex; align-items: center; justify-content: center; }
+  .sm .mono { font-size: 18px; letter-spacing: -0.04em; font-weight: 400; }
+  i { font-style: italic; }
+</style>
+</head>
+<body>
+  <div class="tile"><div class="lg"><span class="mono">L<i>L</i></span></div><span>Monogram · Dark</span></div>
+  <div class="tile"><div class="md"><span class="mono">L<i>L</i></span></div><span>Monogram · Light</span></div>
+  <div class="tile"><div class="sm"><span class="mono">L<i>L</i></span></div><span>Favicon · 32px</span></div>
+</body>
+</html>

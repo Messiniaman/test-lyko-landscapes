@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Colors — Neutrals</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  body { margin: 0; padding: 20px 24px; background: var(--paper); }
+  .row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .sw  { display: flex; flex-direction: column; gap: 8px; }
+  .chip { aspect-ratio: 1.2 / 1; border: 1px solid var(--line); }
+  .lbl  { display: flex; justify-content: space-between; gap: 8px; }
+  .name { font-family: var(--font-sans); font-size: 12px; font-weight: 500; color: var(--fg-1); letter-spacing: 0.02em; }
+  .hex  { font-family: var(--font-mono); font-size: 11px; color: var(--fg-2); }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="sw"><div class="chip" style="background:#F6F4EF"></div><div class="lbl"><span class="name">paper</span><span class="hex">F6F4EF</span></div></div>
+    <div class="sw"><div class="chip" style="background:#EFECE5"></div><div class="lbl"><span class="name">paper-2</span><span class="hex">EFECE5</span></div></div>
+    <div class="sw"><div class="chip" style="background:#C4C0B7"></div><div class="lbl"><span class="name">fg-4</span><span class="hex">C4C0B7</span></div></div>
+    <div class="sw"><div class="chip" style="background:#8C8880"></div><div class="lbl"><span class="name">fg-3</span><span class="hex">8C8880</span></div></div>
+    <div class="sw"><div class="chip" style="background:#4A4742"></div><div class="lbl"><span class="name">fg-2</span><span class="hex">4A4742</span></div></div>
+    <div class="sw"><div class="chip" style="background:#0E0E0C"></div><div class="lbl"><span class="name">ink / fg-1</span><span class="hex">0E0E0C</span></div></div>
+  </div>
+</body>
+</html>

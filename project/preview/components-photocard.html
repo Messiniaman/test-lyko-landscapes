@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Component — Photo card</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  body { margin: 0; padding: 24px 32px; background: var(--paper); color: var(--fg-1); }
+  .row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+  .card { display: flex; flex-direction: column; gap: 10px; }
+  .img { aspect-ratio: 4/5; background-size: cover; background-position: center; filter: brightness(0.96); }
+  .title { font-family: var(--font-display); font-weight: 400; font-size: 16px; color: var(--fg-1); letter-spacing: -0.005em; }
+  .meta { font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--fg-3); letter-spacing: 0; }
+  .a { background: linear-gradient(135deg, #2a2826, #1a1816); }
+  .b { background: linear-gradient(135deg, #6b6358, #4a443c); }
+  .c { background: linear-gradient(135deg, #d8d0c2, #b2a999); }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="card"><div class="img a"></div><span class="title">Holborn, 11:47pm</span><span class="meta">2023 · LDN · #047</span></div>
+    <div class="card"><div class="img b"></div><span class="title">Six Blocks, Before Sunrise</span><span class="meta">2022—24 · BER · series of 18</span></div>
+    <div class="card"><div class="img c"></div><span class="title">Mistborn, March</span><span class="meta">2024 · COTSWOLDS · #012</span></div>
+  </div>
+</body>
+</html>

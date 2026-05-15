@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Component — Top nav</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  body { margin: 0; padding: 0; background: var(--paper); }
+  .frame { padding: 22px 32px; display: flex; flex-direction: column; gap: 18px; }
+  nav { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .mark { font-family: var(--font-display); font-weight: 300; font-size: 22px; letter-spacing: -0.005em; color: var(--fg-1); }
+  ul { list-style: none; display: flex; gap: 28px; margin: 0; padding: 0; }
+  li a { font-family: var(--font-sans); font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-2); text-decoration: none; padding-bottom: 4px; }
+  li.active a { color: var(--fg-1); border-bottom: 1px solid var(--accent); }
+  li:hover a { color: var(--fg-1); }
+  .dark { background: #0E0E0C; }
+  .dark nav { border-color: rgba(237,234,227,0.14); }
+  .dark .mark { color: #EDEAE3; }
+  .dark li a { color: #B7B3AB; }
+  .dark li.active a { color: #EDEAE3; }
+</style>
+</head>
+<body>
+  <div class="frame">
+    <nav>
+      <span class="mark">Lyko Landscapes</span>
+      <ul>
+        <li class="active"><a>Galleries</a></li>
+        <li><a>Journal</a></li>
+        <li><a>Projects</a></li>
+        <li><a>Prints</a></li>
+        <li><a>About</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="frame dark">
+    <nav>
+      <span class="mark">Lyko Landscapes</span>
+      <ul>
+        <li><a>Galleries</a></li>
+        <li class="active"><a>Journal</a></li>
+        <li><a>Projects</a></li>
+        <li><a>Prints</a></li>
+        <li><a>About</a></li>
+      </ul>
+    </nav>
+  </div>
+</body>
+</html>

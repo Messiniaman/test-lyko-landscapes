@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Colors — Light vs Dark mode</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  body { margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; min-height: 240px; }
+  .mode { padding: 28px 32px; background: var(--bg); color: var(--fg); }
+  .light { }
+  .dark  { background: #0E0E0C; color: #EDEAE3; }
+  .eyebrow { font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.55; margin-bottom: 14px; }
+  h2 { font-family: var(--font-display); font-weight: 300; font-size: 34px; line-height: 1.1; margin: 0 0 12px 0; }
+  p { font-family: var(--font-sans); font-size: 13px; line-height: 1.55; max-width: 36ch; opacity: 0.8; }
+  .rule { width: 32px; height: 1px; background: currentColor; opacity: 0.4; margin-bottom: 18px; }
+</style>
+</head>
+<body>
+  <div class="mode light">
+    <div class="eyebrow">Light · written pages</div>
+    <div class="rule"></div>
+    <h2>Six Blocks, Before Sunrise.</h2>
+    <p>Used for About, Journal, Contact, and the print shop. Warm paper, deep ink, hairline accents.</p>
+  </div>
+  <div class="mode dark">
+    <div class="eyebrow" style="color:#A07A48">Dark · galleries &amp; lightbox</div>
+    <div class="rule" style="background:#EDEAE3"></div>
+    <h2>Last Trains, 2023&thinsp;&ndash;&thinsp;ongoing.</h2>
+    <p>Used for gallery indexes and the lightbox. Photographs are judged against near-black, never pure black.</p>
+  </div>
+</body>
+</html>

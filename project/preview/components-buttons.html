@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Component — Buttons &amp; links</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  body { margin: 0; padding: 26px 32px; background: var(--paper); color: var(--fg-1); display: flex; flex-direction: column; gap: 18px; }
+  .row { display: flex; align-items: center; gap: 18px; }
+  .label { font-family: var(--font-sans); font-size: 10px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-3); width: 130px; flex-shrink: 0; }
+  /* Primary: solid ink button — used on Contact submit, Buy Print */
+  .btn-ink { font-family: var(--font-sans); font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; padding: 14px 22px; background: #0E0E0C; color: #F6F4EF; border: 0; cursor: pointer; }
+  /* Secondary: ghost — used on "View gallery" */
+  .btn-ghost { font-family: var(--font-sans); font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; padding: 13px 21px; background: transparent; color: #0E0E0C; border: 1px solid var(--line-strong); cursor: pointer; }
+  /* Pill: print-shop CTA (the only rounded thing on the site) */
+  .btn-pill { font-family: var(--font-sans); font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 22px; background: transparent; color: #0E0E0C; border: 1px solid #0E0E0C; border-radius: 999px; cursor: pointer; }
+  /* Inline text link with arrow */
+  .lnk { font-family: var(--font-sans); font-size: 13px; color: var(--fg-1); border-bottom: 1px solid var(--accent); padding-bottom: 1px; }
+  .lnk .arr { color: var(--accent); margin-left: 6px; }
+</style>
+</head>
+<body>
+  <div class="row"><span class="label">Primary</span><button class="btn-ink">Send enquiry</button><button class="btn-ink" style="opacity:0.85">Buy print — £180</button></div>
+  <div class="row"><span class="label">Secondary</span><button class="btn-ghost">View gallery</button><button class="btn-ghost">Download CV</button></div>
+  <div class="row"><span class="label">Pill (prints only)</span><button class="btn-pill">View prints</button></div>
+  <div class="row"><span class="label">Text link</span><span class="lnk">Read the full journal entry<span class="arr">→</span></span></div>
+</body>
+</html>
