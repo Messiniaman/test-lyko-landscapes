@@ -1,0 +1,261 @@
+/* ============================================================
+   Lyko Landscapes — Design Tokens
+   Photography portfolio: cityscapes, travel, street.
+   Two modes: light (paper) for written pages, dark (ink) for galleries.
+   ============================================================ */
+
+/* ---------- Webfonts (currently Google-hosted draft picks) ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ============================================================
+   1. COLOR
+   ============================================================ */
+:root {
+  /* --- Neutrals (the system) --- */
+  --paper:        #F6F4EF;   /* warm off-white, default light bg */
+  --paper-2:      #EFECE5;   /* secondary surface, subtle banding */
+  --ink:          #0E0E0C;   /* slightly green-black, default dark bg & light-mode text */
+  --ink-2:        #1A1A17;   /* secondary dark surface */
+
+  --fg-1:         #0E0E0C;   /* primary text on paper */
+  --fg-2:         #4A4742;   /* secondary text, metadata */
+  --fg-3:         #8C8880;   /* tertiary text, disabled, captions */
+  --fg-4:         #C4C0B7;   /* hairline-adjacent, dividers visible-but-quiet */
+
+  --line:         rgba(14, 14, 12, 0.12);   /* hairline on paper */
+  --line-strong:  rgba(14, 14, 12, 0.24);
+
+  /* --- Accent ---
+     There is no chromatic accent. Differentiation comes from opacity,
+     weight, and a single warm graphite that reads as ink at a glance.
+     Use only for: the rule under an active nav item, the underline
+     on a hovered link, the selected dot in a print-size picker. */
+  --accent:       #2B2520;   /* warm graphite — almost-ink */
+  --accent-hover: #0E0E0C;
+
+  /* --- Semantic --- */
+  --bg:           var(--paper);
+  --bg-2:         var(--paper-2);
+  --fg:           var(--fg-1);
+  --fg-muted:     var(--fg-2);
+  --fg-subtle:    var(--fg-3);
+  --border:       var(--line);
+  --link:         var(--fg-1);
+  --link-hover:   var(--accent);
+
+  /* --- Image-protection scrim --- */
+  --scrim-top:    linear-gradient(to bottom, rgba(14,14,12,0.45), transparent 96px);
+  --scrim-bot:    linear-gradient(to top,    rgba(14,14,12,0.45), transparent 96px);
+}
+
+/* Dark mode (galleries, lightbox, hero) */
+[data-theme="dark"],
+.theme-dark {
+  --bg:        var(--ink);
+  --bg-2:      var(--ink-2);
+  --fg:        #EDEAE3;
+  --fg-muted:  #B7B3AB;
+  --fg-subtle: #7A766F;
+  --border:    rgba(237, 234, 227, 0.14);
+  --link:      #EDEAE3;
+  --link-hover: var(--accent);
+}
+
+/* ============================================================
+   2. TYPE
+   ============================================================ */
+:root {
+  /* Families */
+  --font-display: "Cormorant Garamond", "Apple Garamond", "EB Garamond", Georgia, serif;
+  --font-sans:    "Manrope", -apple-system, BlinkMacSystemFont, "Helvetica Neue", system-ui, sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Scale — modest, editorial */
+  --t-display-xl: clamp(48px, 7vw, 96px);   /* hero wordmark, large gallery title */
+  --t-display-l:  clamp(40px, 5vw, 64px);   /* page titles */
+  --t-display-m:  clamp(32px, 3.6vw, 44px); /* section titles */
+  --t-h1:         28px;
+  --t-h2:         22px;
+  --t-h3:         18px;
+  --t-body:       16px;
+  --t-body-s:     14px;
+  --t-caption:    13px;
+  --t-meta:       12px;   /* uppercase nav, EXIF, metadata */
+
+  /* Weights */
+  --w-display:    300;    /* Cormorant is set light */
+  --w-display-em: 400;
+  --w-body:       400;
+  --w-body-em:    500;
+  --w-ui:         500;
+
+  /* Line heights */
+  --lh-display:   1.04;
+  --lh-heading:   1.2;
+  --lh-body:      1.6;
+  --lh-tight:     1.4;
+
+  /* Tracking */
+  --track-display: -0.01em;
+  --track-body:     0;
+  --track-meta:     0.18em;   /* tiny uppercase labels */
+}
+
+/* Element defaults — semantic vars resolved via the scale above */
+html { font-size: 16px; }
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--t-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--track-body);
+  color: var(--fg);
+  background: var(--bg);
+  font-feature-settings: "ss01", "kern";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, .h1, .display-l {
+  font-family: var(--font-display);
+  font-weight: var(--w-display);
+  font-size: var(--t-display-l);
+  line-height: var(--lh-display);
+  letter-spacing: var(--track-display);
+  margin: 0;
+}
+
+h2, .h2 {
+  font-family: var(--font-display);
+  font-weight: var(--w-display);
+  font-size: var(--t-display-m);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--track-display);
+  margin: 0;
+}
+
+h3, .h3 {
+  font-family: var(--font-sans);
+  font-weight: var(--w-body-em);
+  font-size: var(--t-h3);
+  line-height: var(--lh-heading);
+  margin: 0;
+}
+
+p { margin: 0; max-width: 60ch; }
+p + p { margin-top: 1em; }
+
+a {
+  color: var(--link);
+  text-decoration: none;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  transition: color 160ms ease-out;
+}
+a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+}
+
+small, .caption {
+  font-family: var(--font-sans);
+  font-size: var(--t-caption);
+  color: var(--fg-muted);
+  line-height: var(--lh-tight);
+}
+
+code, kbd, samp, .mono, .exif {
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: 0;
+}
+
+.eyebrow, .meta-label {
+  font-family: var(--font-sans);
+  font-size: var(--t-meta);
+  font-weight: var(--w-ui);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: var(--w-display);
+  letter-spacing: -0.005em;
+}
+
+/* ============================================================
+   3. SPACING (8-px base)
+   ============================================================ */
+:root {
+  --sp-1:   4px;
+  --sp-2:   8px;
+  --sp-3:   12px;
+  --sp-4:   16px;
+  --sp-5:   24px;
+  --sp-6:   32px;
+  --sp-7:   48px;
+  --sp-8:   64px;
+  --sp-9:   96px;
+  --sp-10:  128px;
+  --sp-11:  192px;
+
+  --gutter-mobile:  24px;
+  --gutter-tablet:  48px;
+  --gutter-desktop: 96px;
+
+  --section-gap-mobile:  64px;
+  --section-gap-desktop: 96px;
+
+  --max-prose:   62ch;
+  --max-content: 1440px;
+}
+
+/* ============================================================
+   4. RADII, BORDERS, SHADOWS
+   ============================================================ */
+:root {
+  --radius-0:    0;        /* default, used almost everywhere */
+  --radius-1:    2px;      /* form fields only */
+  --radius-pill: 999px;    /* exclusively: "View prints" CTA */
+
+  --border-1:    1px solid var(--border);
+  --border-strong: 1px solid var(--line-strong);
+
+  /* Shadows — there is exactly one in the system */
+  --shadow-halo: 0 2px 24px rgba(0, 0, 0, 0.40);  /* lightbox close button */
+}
+
+/* ============================================================
+   5. MOTION
+   ============================================================ */
+:root {
+  --ease:        cubic-bezier(0.2, 0.0, 0.0, 1);
+  --dur-1:       160ms;   /* link colour, small hover */
+  --dur-2:       240ms;   /* lightbox in/out, button press */
+  --dur-3:       600ms;   /* hero carousel crossfade */
+  --hold-hero:   6000ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0ms;
+    --dur-2: 0ms;
+    --dur-3: 0ms;
+  }
+  *, *::before, *::after {
+    animation-duration: 0ms !important;
+    transition-duration: 0ms !important;
+  }
+}
+
+/* ============================================================
+   6. Z-LAYERS
+   ============================================================ */
+:root {
+  --z-nav:       50;
+  --z-nav-fixed: 80;
+  --z-lightbox:  100;
+  --z-toast:     200;
+}
